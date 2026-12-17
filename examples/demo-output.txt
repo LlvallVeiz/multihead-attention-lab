@@ -1,0 +1,29 @@
+== 1. One head vs two heads on the two-relation retrieval task ==
+dModel=16, parameters per model=1088 (same for any head count), train=128, test=256, epochs=150
+zero-predictor test MSE : 0.4884
+1 head  : train MSE 0.2091  test MSE 0.2536
+2 heads : train MSE 4.30e-5  test MSE 5.19e-5
+test MSE ratio: 4888x in favour of two heads
+  2-head head 0: mass on A=0.985 mass on B=0.009 entropy=0.673 nats
+  2-head head 1: mass on A=0.006 mass on B=0.984 entropy=0.628 nats
+  1-head head 0: mass on A=0.084 mass on B=0.907 entropy=0.871 nats
+
+== 2. Causal mask: head weights are exactly 0 on future positions ==
+head 0 weights:
+  1.000   0.000   0.000   0.000   0.000
+  0.276   0.724   0.000   0.000   0.000
+  0.004   0.781   0.215   0.000   0.000
+  0.057   0.798   0.090   0.054   0.000
+  0.071   0.194   0.476   0.135   0.123
+head 1 weights:
+  1.000   0.000   0.000   0.000   0.000
+  0.465   0.535   0.000   0.000   0.000
+  0.550   0.418   0.031   0.000   0.000
+  0.360   0.099   0.061   0.479   0.000
+  0.154   0.096   0.336   0.240   0.173
+
+== 3. Permutation equivariance without positional encoding ==
+max |permute(f(X)) - f(permute(X))| = 6.66e-16
+
+== 4. Numerical gradient check of the hand-written backward pass ==
+288 parameters: max abs error 2.57e-10, max rel error 2.11e-7
